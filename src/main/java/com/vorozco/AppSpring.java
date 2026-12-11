@@ -1,5 +1,6 @@
 package com.vorozco;
 
+import com.vorozco.spring.Country;
 import com.vorozco.spring.MessageRenderer;
 import com.vorozco.spring.MessageDemoConfiguration;
 import org.apache.commons.logging.Log;
@@ -20,5 +21,10 @@ public class AppSpring {
 
         MessageRenderer renderer = context.getBean("standardOutputMessageRenderer", MessageRenderer.class);
         renderer.render();
+
+        Country country = context.getBean(Country.class);
+
+        log.info("Country name " + country.getName());
+        log.info("Timezone " + country.getTimezone());
     }
 }
